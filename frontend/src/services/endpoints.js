@@ -14,7 +14,9 @@ export const productService = {
   create: (data) => api.post('/products/', data, {
     headers: { 'Content-Type': 'multipart/form-data' },
   }),
-  update: (slug, data) => api.put(`/products/${slug}/`, data),
+  update: (slug, data) => api.patch(`/products/${slug}/`, data, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }),
   delete: (slug) => api.delete(`/products/${slug}/`),
   featured: () => api.get('/products/featured/'),
   myProducts: () => api.get('/products/my_products/'),

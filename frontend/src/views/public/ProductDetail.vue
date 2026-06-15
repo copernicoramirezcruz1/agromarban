@@ -242,6 +242,7 @@ function handleThumbError(e) {
 
 async function handleAddToCart() {
   if (!authStore.isAuthenticated) {
+    toast.warning('Necesitas iniciar sesión como comprador para agregar productos al carrito.')
     router.push({ name: 'Login', query: { redirect: route.fullPath } })
     return
   }
@@ -263,6 +264,7 @@ async function handleAddToCart() {
 
 async function handleToggleWishlist() {
   if (!authStore.isAuthenticated) {
+    toast.warning('Necesitas iniciar sesión como comprador para agregar productos al carrito.')
     router.push({ name: 'Login', query: { redirect: route.fullPath } })
     return
   }
@@ -282,6 +284,7 @@ async function handleToggleWishlist() {
 
 async function contactVendor() {
   if (!authStore.isAuthenticated) {
+    toast.warning('Necesitas iniciar sesión como comprador para contactar al vendedor.')
     router.push({ name: 'Login', query: { redirect: route.fullPath } })
     return
   }
